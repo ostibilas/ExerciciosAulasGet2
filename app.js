@@ -10,8 +10,20 @@ app.get("/usuarios", (req, res) => {
         const data = fs.readFileSync("./usuarios.json", "utf-8");
         
         let usuarios = JSON.parse(data);
+        const {nome} = req.query;
+
+
+        if (nome) {
+    
+        usuarios = usuarios.filter(usuario=> usuario.nome.toLowerCase().includes(nome.toLowerCase()));
+
+        }
+
+         //Produtos = produtos.filter(produto=>produto.preco <= menorPreco);
+
 
         res.status(200).json(usuarios);
+
     } catch (error) {
         console.error("erro ao ler arquivo Json",error);
         res.status(500).json({error:"erro interno no servidor"});  
